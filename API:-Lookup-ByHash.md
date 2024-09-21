@@ -1,4 +1,4 @@
-Endpoint: `/api/v1/Lookup/ByHash`
+# Endpoint: `/api/v1/Lookup/ByHash`
 
 Method: `POST`
 
