@@ -1,3 +1,5 @@
+Endpoint: `/api/v1/Lookup/ByHash`
+
 Method: `POST`
 
 Body:
