@@ -6,13 +6,14 @@ Body:
 ```json
 {
   "mD5": "string",
-  "shA1": "string"
+  "shA1": "string",
+  "crc": "string"
 }
 ```
 
 Authorisation required: No
 
-This endpoint is used to request data about a MD5 or SHA1 hash. At least one of the values in the body should be completed.
+This endpoint is used to request data about a MD5, SHA1, or CRC hash. At least one of the values in the body should be completed.
 
 ## Example
 
@@ -140,7 +141,7 @@ Response:
 
 ## Notes
 
-If a `GET` endpoint is needed, the following two endpoints are provided for convenience:
+If a `GET` endpoint is needed, the following endpoints are provided for convenience:
 ```
 /api/v1/Lookup/ByHash/md5/{md5}
 ```
@@ -149,4 +150,8 @@ If a `GET` endpoint is needed, the following two endpoints are provided for conv
 /api/v1/Lookup/ByHash/sha1/{sha1}
 ```
 
-Replace `{md5}` and `{sha1}` with the appropriate values.
+```
+/api/v1/Lookup/ByHash/crc/{crc}
+```
+
+Replace `{md5}`, `{sha1}`, and `{crc}` with the appropriate values.
