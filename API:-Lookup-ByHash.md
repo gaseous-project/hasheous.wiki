@@ -152,7 +152,11 @@ If a `GET` endpoint is needed, the following endpoints are provided for convenie
 ```
 
 ```
+/api/v1/Lookup/ByHash/sha1/{sha256}
+```
+
+```
 /api/v1/Lookup/ByHash/crc/{crc}
 ```
 
-Replace `{md5}`, `{sha1}`, and `{crc}` with the appropriate values.
+Replace `{md5}`, `{sha1}`, `{sha256}`, and `{crc}` with the appropriate values.
