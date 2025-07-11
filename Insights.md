@@ -39,3 +39,30 @@ Adding a header named `X-Insight-Opt-Out` with a comma separated list from the f
 | `BlockUser` | Blocks logging the user account with the request |
 | `BlockLocation` | Blocks storing the country from which the request was initiated. This value is provided by CloudFlare and is not calculated by Hasheous. Using the `BlockIP` rule will not prevent the location from being stored. |
 | `BlockAll` | Blocks storing the entire Insight event |
+
+It is recommended that developers using the Hasheous API provide opt-out options to end users as part of their app configuration.
+
+## Who has access to Insights?
+
+Insights data is *only* available to signed in app owners using the web interface, or via the API endpoint at `/api/v1/Insights/app/{Id}/Insights` when signed into the Hasheous web site. Currently the end point cannot be access via an API key.
+
+Sample output from the API endpoint:
+```json
+{
+  "unique_visitors": 1,
+  "unique_visitors_per_country": [
+    {
+      "country": "",
+      "unique_visitors": 1
+    }
+  ],
+  "total_requests": 1,
+  "average_response_time": 168,
+  "unique_visitors_per_api_key": [
+    {
+      "client_apikey_id": "Test",
+      "unique_visitors": 1
+    }
+  ]
+}
+```
