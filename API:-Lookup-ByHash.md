@@ -7,13 +7,14 @@ Body:
 {
   "mD5": "string",
   "shA1": "string",
+  "shA256": "string",
   "crc": "string"
 }
 ```
 
 Authorisation required: No
 
-This endpoint is used to request data about a MD5, SHA1, or CRC hash. At least one of the values in the body should be completed.
+This endpoint is used to request data about a MD5, SHA1, SHA256, or CRC hash. At least one of the values in the body should be completed.
 
 ## Example
 
