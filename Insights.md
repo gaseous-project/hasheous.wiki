@@ -32,6 +32,8 @@ Insights collects the following data:
 ## How can I opt out?
 
 Adding a header named `X-Insight-Opt-Out` with a comma separated list from the following table allows customising the opt out method:
+| Rule | Description |
+| ---- | ----------- |
 | `NotOptedOut` | (Default) Allows all Insights to be recorded |
 | `BlockIP` | Blocks the IP from being processed and stored |
 | `BlockUser` | Blocks logging the user account with the request |
