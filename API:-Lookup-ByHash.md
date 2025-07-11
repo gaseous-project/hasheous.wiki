@@ -152,7 +152,7 @@ If a `GET` endpoint is needed, the following endpoints are provided for convenie
 ```
 
 ```
-/api/v1/Lookup/ByHash/sha1/{sha256}
+/api/v1/Lookup/ByHash/sha256/{sha256}
 ```
 
 ```
