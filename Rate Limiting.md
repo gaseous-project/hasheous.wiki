@@ -48,8 +48,14 @@ Example:
           "X-Client-API-Key": [ "*" ]
         }
       },
-      "FixedWindow": {
+      "SlidingWindow": {
         "PermitLimit": 60,
+        "WindowSeconds": 60,
+        "SegmentsPerWindow": 6,
+        "QueueLimit": 0
+      },
+      "FixedWindow": {
+        "PermitLimit": 100,
         "WindowSeconds": 60,
         "QueueLimit": 0
       }
@@ -126,6 +132,21 @@ String matching supports `*` wildcards.
 - `WindowSeconds`: window size in seconds
 - `QueueLimit`: queued requests when a window is exhausted
 
+### `SlidingWindow`
+
+- `PermitLimit`: maximum requests allowed in the window
+- `WindowSeconds`: window size in seconds
+- `SegmentsPerWindow`: number of segments used to approximate the sliding window
+- `QueueLimit`: queued requests when a window is exhausted
+
+A profile may use only `FixedWindow`, only `SlidingWindow`, or both. When both limiters are
+configured, every limiter must permit a request. If neither limiter is configured, the profile
+defaults to a fixed-window limiter.
+
+Limiter values are sanitized on load: permit limits and window sizes are set to at least `1`,
+segment counts are set to at least `1`, and queue limits are set to at least `0`. The default
+segment count is `6`.
+
 ## Runtime behavior
 
 1. ASP.NET authentication runs
@@ -140,7 +161,8 @@ String matching supports `*` wildcards.
 3. If the request is from the built-in webpage, it is immediately exempt
 4. The first matching enabled profile is selected
 5. If the profile is exempt, the request continues
-6. Otherwise a fixed-window limiter is applied for that profile and partition key
+6. Otherwise the profile's configured fixed-window, sliding-window, or both limiters are
+   applied for that partition key
 7. When the request exceeds the limit, the API returns `429 Too Many Requests`
 
 429 responses include:
